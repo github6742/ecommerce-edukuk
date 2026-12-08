@@ -3,8 +3,18 @@ import './Cart.css'
 
 
 const Cart = () => {
-    const {carrito} = useCart();
-    console.log( carrito)
+    const {carrito, actualizarCantidad, eliminarProducto} = useCart();
+    const handleAumentarCantidad = (productoId) => {
+        actualizarCantidad(productoId,1)
+    }
+    const handleDisminuirCantidad = (productoId) => {
+        const producto = carrito.find((item) => 
+            item.id === productoId)
+        if(producto.cantidad > 1) {
+            actualizarCantidad(productoId, -1)
+        } 
+    }
+    
   return (
     <div className="cart-container">
         <h2>TU <span>CARRITO</span></h2>
@@ -31,19 +41,20 @@ const Cart = () => {
                                     </div>
                                     <p>${producto.precio.toFixed(2)}</p>
                                     <div className="quantity-controls">
-                                        <button className="quantity-btn">
+                                        <button className="quantity-btn" onClick={()=> handleDisminuirCantidad(producto.id)}>
                                             -
                                         </button>
                                         <input type="number" 
                                         className="quantity-input"
                                         readOnly
                                         value={producto.cantidad} />
-                                        <button className="quantity-btn">
+                                        <button className="quantity-btn" onClick={()=>handleAumentarCantidad(producto.id)}>
                                             +
                                         </button>
                                     </div>
                                     <p>$0</p>
-                                    <button className="delete-btn">
+                                    <button className="delete-btn"
+                                    onClick={()=>eliminarProducto(producto.id)}>
                                         <i className="fas fa-trash"></i>
                                     </button>
                                 </li>
