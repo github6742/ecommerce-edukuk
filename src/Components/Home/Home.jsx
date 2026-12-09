@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import ProductList from '../ProductList/ProductList'
 import Search from '../Search/Search'
+import Hero from '../Hero/Hero'
 
 
-const Home = ({buscarTermino}) => {
+const Home = ({buscarTermino, mostrarBuscador}) => {
   const [buscarTerminoLocal, setBuscarTerminoLocal] = useState("")
 
   const handleBuscar = (termino) => {
@@ -13,7 +14,8 @@ const Home = ({buscarTermino}) => {
 
   return (
     <>
-    <Search onSearch = {handleBuscar}/>
+    {!mostrarBuscador && <Hero/>}
+    {mostrarBuscador && <Search onSearch = {handleBuscar}/>}
     <ProductList buscarTermino = {buscarTerminoLocal || buscarTermino}/>
     </>
   )

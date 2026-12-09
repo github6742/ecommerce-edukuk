@@ -1,11 +1,17 @@
 import { useCart } from "../CartContext/CartContext"
 import "./Navbar.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
-const Navbar = () => {
+const Navbar = ({alternarBuscador}) => {
 
   const {carrito} = useCart();
+  const navigate = useNavigate();
   const totalProductos = carrito.reduce((acc, producto) => acc + producto.cantidad,0)
+
+  const handleHome = () => {
+    alternarBuscador()
+    navigate("/")
+  }
 
   return (
     <section className="header">
@@ -22,7 +28,7 @@ const Navbar = () => {
         </ul>
       </nav>
       <div className="icons">
-        <button className="search-button">
+        <button className="search-button" onClick={handleHome}>
           <i className="fas fa-search"></i>
         </button>
         <Link to = "/carrito" className="icon-button">

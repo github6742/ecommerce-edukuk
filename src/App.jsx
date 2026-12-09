@@ -8,21 +8,24 @@ import { useState } from "react"
 import Search from "./Components/Search/Search"
 
 
-
-
-
 function App() {
   const [buscarTermino, setBuscarTermino] = useState("");
+  const [mostrarBuscador,setMostrarBuscador] = useState(false)
   const handleBuscar = (termino) => {
     setBuscarTermino(termino.toLowerCase())
   }
+
+  const alternarBuscador= () => {
+    setMostrarBuscador(!mostrarBuscador)
+  }
+
   return (
     <>
       <CartProvider>
         <Router>
-          <Navbar />
+          <Navbar alternarBuscador = {alternarBuscador}/>
           <Routes>
-            <Route path="/" element={<Home buscarTermino = {buscarTermino}/>}/>
+            <Route path="/" element={<Home buscarTermino = {buscarTermino} mostrarBuscador = {mostrarBuscador}/>}/>
             <Route path="/producto/:id" element={<DetailsProduct/>}/>
             <Route path="/carrito" element={<Cart/>}/>
             <Route path="/search" element={<Search onSearch={handleBuscar}/>}/>
